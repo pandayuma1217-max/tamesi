@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>登録完了</title>
+  <style>
+    /* ページ全体のスタイル */
+    body {
+      background-color: red; /* 背景を赤に設定 */
+      color: white;         /* 文字を白くして読みやすく */
+      text-align: center;   /* 全体を中央揃え */
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* タイマーのスタイル */
+    #t {
+      font-size: 64px;
+      font-weight: bold;
+      color: #ffcc00; /* 目立つ黄色に変更 */
+      margin: 40px auto;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* テーブル（表）を中央に寄せる */
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      background-color: white;
+      color: black;
+    }
+    td {
+      padding: 10px;
+    }
+
+    /* 端末情報の表示エリア */
+    #d {
+      word-break: break-all;
+      background: #333;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>登録完了</h1>
+  <h3>写真を撮らせていただきました</h3>
+  <p>お客様の会員登録が正常に完了しました</p>
+  <p>期限内に77777円お支払いください。</p>
+  <p style="font-weight: bold; font-size: 1.2em;">お支払いいただけない場合、法的処置をとらせていただきます。</p>
+  <p>期限は９時間です</p>
+
+  <!-- カウントダウンタイマー -->
+  <div id="t">09:00:00</div>
+
+  <h2>お問い合わせ先</h2>
+  <table border="1">
+    <tr>
+      <td>電話番号</td>
+      <td>0121-123-456</td>
+    </tr>
+    <tr>
+      <td>メールアドレス</td>
+      <td>ioio@skdjfkd.com</td>
+    </tr>
+  </table>
+
+  <h2>お振込先</h2>
+  <table border="1">
+    <tr>
+      <td>銀行名</td>
+      <td>詐欺体験銀行</td>
+    </tr>
+    <tr>
+      <td>口座番号</td>
+      <td>123456</td>
+    </tr>
+  </table>
+
+  <h2>ご使用されている端末</h2>
+  <p id="d"></p>
+
+  <script>
+    // タイマーの処理
+    let s = 32400;
+    const timerElement = document.getElementById('t');
+    setInterval(() => {
+      let h = Math.floor(s / 3600).toString().padStart(2, '0');
+      let m = Math.floor((s % 3600) / 60).toString().padStart(2, '0');
+      let sec = (s % 60).toString().padStart(2, '0');
+      timerElement.textContent = `${h}:${m}:${sec}`;
+      if (s > 0) s--;
+    }, 1000);
+
+    // 端末情報の取得
+    document.getElementById('d').textContent = navigator.userAgent;
+  </script>
+
+</body>
+</html>
